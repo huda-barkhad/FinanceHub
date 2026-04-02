@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "date": "2026-04-02",
+    "group": {
+      "title": "Household",
+      "type": "Personal"
+    },
+    "record": {
+      "title": "Client deposit",
+      "kind": "Income",
+      "amount": "1450",
+      "category": "Services"
+    },
+    "status": "Posted"
+  }
+]
