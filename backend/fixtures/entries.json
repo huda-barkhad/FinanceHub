@@ -26,5 +26,19 @@
       "category": "Rent"
     },
     "status": "Voided"
+  },
+  {
+    "date": "2026-04-11",
+    "group": {
+      "title": "Side project",
+      "type": "Business"
+    },
+    "record": {
+      "title": "Equipment allowance",
+      "kind": "Budget",
+      "amount": "500",
+      "category": "Planning"
+    },
+    "status": "Posted"
   }
 ]
