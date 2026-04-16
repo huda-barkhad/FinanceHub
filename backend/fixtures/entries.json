@@ -40,5 +40,19 @@
       "category": "Planning"
     },
     "status": "Posted"
+  },
+  {
+    "date": "2026-04-16",
+    "group": {
+      "title": "Household",
+      "type": "Personal"
+    },
+    "record": {
+      "title": "Software renewal",
+      "kind": "Expense",
+      "amount": "19.90",
+      "category": "Software"
+    },
+    "status": "Voided"
   }
 ]
