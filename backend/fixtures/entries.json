@@ -54,5 +54,19 @@
       "category": "Software"
     },
     "status": "Voided"
+  },
+  {
+    "date": "2026-05-02",
+    "group": {
+      "title": "Design studio",
+      "type": "Business"
+    },
+    "record": {
+      "title": "Consulting fee",
+      "kind": "Income",
+      "amount": "900",
+      "category": "Services"
+    },
+    "status": "Posted"
   }
 ]
