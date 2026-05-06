@@ -68,5 +68,19 @@
       "category": "Services"
     },
     "status": "Posted"
+  },
+  {
+    "date": "2026-05-06",
+    "group": {
+      "title": "Side project",
+      "type": "Business"
+    },
+    "record": {
+      "title": "Transport",
+      "kind": "Expense",
+      "amount": "35",
+      "category": "Travel"
+    },
+    "status": "Voided"
   }
 ]
