@@ -82,5 +82,19 @@
       "category": "Travel"
     },
     "status": "Voided"
+  },
+  {
+    "date": "2026-05-11",
+    "group": {
+      "title": "Household",
+      "type": "Personal"
+    },
+    "record": {
+      "title": "Monthly allocation",
+      "kind": "Budget",
+      "amount": "700",
+      "category": "Planning"
+    },
+    "status": "Posted"
   }
 ]
