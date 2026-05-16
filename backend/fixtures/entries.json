@@ -96,5 +96,19 @@
       "category": "Planning"
     },
     "status": "Posted"
+  },
+  {
+    "date": "2026-05-16",
+    "group": {
+      "title": "Design studio",
+      "type": "Business"
+    },
+    "record": {
+      "title": "Printing",
+      "kind": "Expense",
+      "amount": "42.60",
+      "category": "Office"
+    },
+    "status": "Voided"
   }
 ]
