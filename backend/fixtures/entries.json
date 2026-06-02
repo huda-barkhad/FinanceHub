@@ -110,5 +110,19 @@
       "category": "Office"
     },
     "status": "Voided"
+  },
+  {
+    "date": "2026-06-02",
+    "group": {
+      "title": "Side project",
+      "type": "Business"
+    },
+    "record": {
+      "title": "Training session",
+      "kind": "Income",
+      "amount": "360",
+      "category": "Teaching"
+    },
+    "status": "Posted"
   }
 ]
