@@ -124,5 +124,19 @@
       "category": "Teaching"
     },
     "status": "Posted"
+  },
+  {
+    "date": "2026-06-06",
+    "group": {
+      "title": "Household",
+      "type": "Personal"
+    },
+    "record": {
+      "title": "Materials",
+      "kind": "Expense",
+      "amount": "105",
+      "category": "Supplies"
+    },
+    "status": "Voided"
   }
 ]
