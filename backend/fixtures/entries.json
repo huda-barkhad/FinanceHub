@@ -138,5 +138,19 @@
       "category": "Supplies"
     },
     "status": "Voided"
+  },
+  {
+    "date": "2026-06-11",
+    "group": {
+      "title": "Design studio",
+      "type": "Business"
+    },
+    "record": {
+      "title": "Utilities",
+      "kind": "Expense",
+      "amount": "78.30",
+      "category": "Utilities"
+    },
+    "status": "Posted"
   }
 ]
