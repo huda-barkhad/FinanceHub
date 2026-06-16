@@ -152,5 +152,19 @@
       "category": "Utilities"
     },
     "status": "Posted"
+  },
+  {
+    "date": "2026-06-16",
+    "group": {
+      "title": "Side project",
+      "type": "Business"
+    },
+    "record": {
+      "title": "Project balance",
+      "kind": "Income",
+      "amount": "650",
+      "category": "Services"
+    },
+    "status": "Voided"
   }
 ]
