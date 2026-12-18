@@ -1,0 +1,13 @@
+{
+  "name": "transactions-api",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env app/main.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "provision": "node --env-file-if-exists=.env scripts/provision.mjs"
+  }
+}
