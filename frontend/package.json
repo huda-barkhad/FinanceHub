@@ -1,15 +1,13 @@
 {
-  "name": "workspace-ui",
+  "name": "financehub-client-samples",
   "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build --webpack",
-    "start": "next start",
-    "test": "node --test tests/*.test.mjs"
+  "type": "module",
+  "engines": {
+    "node": ">=24"
   },
-  "dependencies": {
-    "next": "16.5.0",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+  "scripts": {
+    "sample": "node examples/offline.mjs",
+    "live": "node examples/read-workspace.mjs",
+    "test": "node --test tests/*.test.mjs"
   }
 }

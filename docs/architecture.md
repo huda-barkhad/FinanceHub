@@ -1,6 +1,6 @@
 # FinanceHub architecture
 
-Next.js App Router → REST routes → authentication and JSON middleware → controllers → services → repositories → SQLite.
+JavaScript client → REST routes → authentication and JSON middleware → controllers → services → repositories → SQLite.
 
 The account controller creates the parent. The entry service verifies membership before writing. Models validate the domain fields and analytics derives USD balances in integer cents from posted entries.
 
