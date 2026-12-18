@@ -1,5 +1,5 @@
 {
-  "name": "transactions-api",
+  "name": "financehub-api",
   "private": true,
   "type": "module",
   "engines": {
@@ -8,6 +8,7 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env app/main.mjs",
     "test": "node --test tests/*.test.mjs",
-    "provision": "node --env-file-if-exists=.env scripts/provision.mjs"
+    "provision": "node --env-file-if-exists=.env scripts/provision.mjs",
+    "seed": "node --env-file-if-exists=.env scripts/seed.mjs"
   }
 }

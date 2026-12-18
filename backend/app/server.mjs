@@ -1,14 +1,13 @@
+import { respondError } from "./middleware/errors.mjs";
+import { settings } from "./config/settings.mjs";
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
-import { route } from "./api/v1/router.mjs";
+import { route } from "./routes/index.mjs";
 export function server() {
   return createServer(async (req, res) => {
     res.setHeader("Content-Type", "application/json");
     res.setHeader("Cache-Control", "no-store");
-    res.setHeader(
-      "Access-Control-Allow-Origin",
-      process.env.WEB_ORIGIN || "http://localhost:3000",
-    );
+    res.setHeader("Access-Control-Allow-Origin", settings.origin);
     res.setHeader(
       "Access-Control-Allow-Headers",
       "Authorization, Content-Type",
@@ -35,12 +34,7 @@ export function server() {
       if (req.url === "/health") return res.end('{"ok":true}');
       res.end(JSON.stringify(await route(req)));
     } catch (error) {
-      res.statusCode = error.status || 500;
-      res.end(
-        JSON.stringify({
-          error: error.status ? error.message : "Request failed",
-        }),
-      );
+      respondError(error, res);
     }
   });
 }

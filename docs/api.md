@@ -1,25 +1,45 @@
-# REST v1
+# FinanceHub REST API
 
-[OpenAPI contract](../backend/openapi.json) · Also available at /openapi.json
+[OpenAPI schema](../backend/openapi.json) · [Local schema](http://localhost:4000/openapi.json)
 
-Send Authorization with Bearer and a provisioned workspace key. Writes use JSON.
+Send a bearer workspace key in the Authorization header and JSON for writes. GET /health is public.
 
-| Method | Endpoint             | Purpose                           |
-| ------ | -------------------- | --------------------------------- |
-| GET    | /api/v1/transactions | Read workspace records and totals |
-| POST   | /api/v1/transactions | Record transaction                |
-| POST   | /api/v1/ask          | Ask with scoped sources           |
-| POST   | /api/v1/vision       | Preview an image draft            |
+| Method | Path | Action |
+|---|---|---|
+| GET | /api/v1/workspace | List records and metrics |
+| POST | /api/v1/accounts | Create account |
+| POST | /api/v1/entries | Create entry |
+| PATCH | /api/v1/entries | Set status |
+| POST | /api/v1/ask | Ask about one account |
+| POST | /api/v1/vision | Draft a receipt |
 
-## Create example
+## Create an account
 
-```json
+POST /api/v1/accounts
+
+~~~json
+{
+  "title": "Studio",
+  "type": "Personal"
+}
+~~~
+
+## Create an entry
+
+Use the returned createdId as parentId in POST /api/v1/entries.
+
+~~~json
 {
   "title": "Office supplies",
   "kind": "Expense",
   "amount": "24.50",
-  "category": "Office"
+  "category": "Office",
+  "parentId": 1
 }
-```
+~~~
 
-Invalid data returns 400, missing keys 401, restricted operations 403 and missing records 404. An unconfigured model returns 503. Health checks use GET /health.
+## Status values
+
+Posted · Voided
+
+PATCH /api/v1/entries accepts id and status. Missing credentials return 401, restricted actions 403 and unknown or foreign records 404.

@@ -1,5 +1,3 @@
 import { server } from "./server.mjs";
-server().listen(
-  Number(process.env.PORT || 4000),
-  process.env.HOST || "127.0.0.1",
-);
+import { settings } from "./config/settings.mjs";
+server().listen(settings.port, settings.host);

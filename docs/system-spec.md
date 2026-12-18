@@ -1,15 +1,11 @@
-# Cash flow
+# FinanceHub · Personal & business finance
 
-Track income and expenses, check your budget and review receipt drafts.
+Keep household and business ledgers separate and track cash flow against budgets.
 
 ## Acceptance scenario
 
-Record an expense of $24.50 and an income of $100.00. The balance becomes $75.50. Add a budget to see how much is left.
+Create a Business account. Record $100 in income, a $40 budget and a $24.50 expense. The balance is $75.50 and the remaining budget is $15.50. Voiding the expense restores both totals.
 
-## Permissions
+## Boundaries
 
-An administrator provisions keys on the server. Viewers may list, filter and ask about their own workspace. Admins can also write records and request image drafts. The client cannot choose a tenant in an API request.
-
-## Scope
-
-Only USD is supported. Budgets are cumulative allocations. Receipt drafts require review. No bank connections or invoice settlement.
+Single-currency USD ledgers. Budget entries add to a cumulative allocation. No bank synchronization, tax filing or real payments.

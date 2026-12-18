@@ -1,5 +1,11 @@
 # Storage
 
-The server applies [001.sql](../backend/migrations/001.sql) on startup. Members store only key digests. Each transactions row has a workspace, ordered ID, UTC timestamp and validated JSON payload. Money is stored as integer cents. Balances use income minus expenses.
+[SQLite schema](../backend/migrations/001.sql) initializes a new financehub.sqlite file. Use a fresh DB_FILE for the sample. No legacy data is migrated automatically.
 
-History includes questions and answers. Plan retention before storing sensitive data. To revoke a member, remove the matching digest from members. The development configuration uses a single local SQLite file.
+- members maps a SHA-256 key digest to tenant and role.
+- accounts stores validated account metadata.
+- entries references the tenant and account together. The compound index supports tenant lookups.
+- seed_log prevents duplicate demo imports.
+- history records assistant exchanges by tenant and member.
+
+Back up the database before changing the schema.

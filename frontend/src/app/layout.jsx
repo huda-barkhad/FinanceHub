@@ -1,8 +1,8 @@
 import "./globals.css";
 export const metadata = {
-  title: "FinanceAI • Cash flow",
+  title: "FinanceHub | Personal & business finance",
   description:
-    "Track income and expenses, check your budget and review receipt drafts.",
+    "Keep household and business ledgers separate and track cash flow against budgets.",
 };
 export default function Layout({ children }) {
   return (

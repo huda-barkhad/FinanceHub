@@ -1,24 +1,28 @@
 import { check } from "../../core/security.mjs";
-import * as service from "../../modules/transactions/service.mjs";
-export const toolName = "get_financial_report";
+import { snapshot } from "../../services/workspace.mjs";
+export const toolName = "read_account_entries";
 export function execute(user, name, args) {
   check(
     name === toolName &&
       args &&
       typeof args === "object" &&
       !Array.isArray(args) &&
-      Object.keys(args).length === 0,
+      !Object.keys(args).length,
     400,
-    "Unsupported tool or arguments",
+    "Unsupported tool",
   );
-  return (query) => {
-    const { metrics, rows } = service.snapshot(user);
+  return (parentId) => {
+    const { rows, groups } = snapshot(user);
+    const group = groups.find((g) => g.id === parentId);
+    check(group, 404, "Unknown account");
     return rows
-      .slice(0, 30)
+      .filter((r) => r.parentId === group.id)
+      .slice(-20)
       .map((row) => ({
-        ref: String(row.id),
         ...row,
-        workspaceMetrics: metrics,
+        ref: String(row.id),
+        account: group.title,
+        metrics: group.metrics,
       }));
   };
 }

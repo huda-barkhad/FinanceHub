@@ -2,7 +2,7 @@
   box-sizing: border-box;
 }
 body {
-  --accent: #07765e;
+  --accent: #047459;
   margin: 0;
   background: #f4f6f9;
   color: #172237;
@@ -206,5 +206,50 @@ blockquote {
   }
   header {
     margin: 32px 0;
+  }
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.tabs button[aria-pressed="false"] {
+  color: #233047;
+  background: #e5eaf1;
+}
+.tabs button {
+  font-size: 14px;
+}
+.bar {
+  height: 5px;
+  border-radius: 8px;
+  background: var(--accent);
+  margin-bottom: 14px;
+}
+.row select {
+  max-width: 220px;
+}
+aside {
+  min-width: 0;
+}
+.row summary {
+  white-space: pre-wrap;
+}
+.grid > aside {
+  align-self: start;
+}
+.panel h2,
+.tabs button {
+  overflow-wrap: anywhere;
+}
+progress {
+  accent-color: var(--accent);
+  width: 100%;
+}
+@media (max-width: 720px) {
+  .grid > aside {
+    grid-row: 1;
   }
 }

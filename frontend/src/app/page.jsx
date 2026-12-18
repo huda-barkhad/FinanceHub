@@ -1,4 +1,4 @@
-import Workspace from "../features/transactions/Workspace";
+import Workspace from "../features/entries/Workspace";
 export default function Page() {
   return <Workspace />;
 }

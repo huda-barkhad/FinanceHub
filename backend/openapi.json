@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "FinanceAI",
+    "title": "FinanceHub",
     "version": "1.0.0"
   },
   "security": [
@@ -18,42 +18,46 @@
     }
   },
   "paths": {
-    "/api/v1/transactions": {
+    "/api/v1/workspace": {
       "get": {
-        "summary": "Read workspace records and totals",
+        "summary": "List workspace data and metrics",
         "responses": {
           "200": {
             "description": "Success"
           },
+          "400": {
+            "description": "Invalid input"
+          },
           "401": {
-            "description": "Invalid workspace key"
+            "description": "Invalid key"
           },
           "403": {
-            "description": "Admin required"
+            "description": "Restricted operation"
+          },
+          "404": {
+            "description": "Not found"
           }
         }
-      },
+      }
+    },
+    "/api/v1/accounts": {
       "post": {
-        "summary": "Record transaction",
+        "summary": "Create account",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["title", "kind", "amount", "category"],
+                "required": ["title", "type"],
                 "properties": {
                   "title": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "Studio"
                   },
-                  "kind": {
-                    "type": "string"
-                  },
-                  "amount": {
-                    "type": "string"
-                  },
-                  "category": {
-                    "type": "string"
+                  "type": {
+                    "type": "string",
+                    "example": "Personal"
                   }
                 }
               }
@@ -64,28 +68,136 @@
           "200": {
             "description": "Success"
           },
+          "400": {
+            "description": "Invalid input"
+          },
           "401": {
-            "description": "Invalid workspace key"
+            "description": "Invalid key"
           },
           "403": {
-            "description": "Admin required"
+            "description": "Restricted operation"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/api/v1/entries": {
+      "post": {
+        "summary": "Add entry",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["title", "kind", "amount", "category", "parentId"],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "example": "Office supplies"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "example": "Expense"
+                  },
+                  "amount": {
+                    "type": "string",
+                    "example": "24.50"
+                  },
+                  "category": {
+                    "type": "string",
+                    "example": "Office"
+                  },
+                  "parentId": {
+                    "type": "integer",
+                    "example": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Invalid key"
+          },
+          "403": {
+            "description": "Restricted operation"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update entry status",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["id", "status"],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "status": {
+                    "type": "string",
+                    "example": "Voided",
+                    "enum": ["Posted", "Voided"]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Invalid key"
+          },
+          "403": {
+            "description": "Restricted operation"
+          },
+          "404": {
+            "description": "Not found"
           }
         }
       }
     },
     "/api/v1/ask": {
       "post": {
-        "summary": "Ask with scoped sources",
+        "summary": "Ask about a single account",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["question"],
+                "required": ["parentId", "question"],
                 "properties": {
+                  "parentId": {
+                    "type": "integer",
+                    "example": 1
+                  },
                   "question": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "Which categories account for the most spending?"
                   }
                 }
               }
@@ -96,18 +208,24 @@
           "200": {
             "description": "Success"
           },
+          "400": {
+            "description": "Invalid input"
+          },
           "401": {
-            "description": "Invalid workspace key"
+            "description": "Invalid key"
           },
           "403": {
-            "description": "Admin required"
+            "description": "Restricted operation"
+          },
+          "404": {
+            "description": "Not found"
           }
         }
       }
     },
     "/api/v1/vision": {
       "post": {
-        "summary": "Preview an image draft",
+        "summary": "Preview receipt",
         "requestBody": {
           "required": true,
           "content": {
@@ -117,7 +235,8 @@
                 "required": ["image"],
                 "properties": {
                   "image": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "data:image/png;base64,..."
                   }
                 }
               }
@@ -128,11 +247,17 @@
           "200": {
             "description": "Success"
           },
+          "400": {
+            "description": "Invalid input"
+          },
           "401": {
-            "description": "Invalid workspace key"
+            "description": "Invalid key"
           },
           "403": {
-            "description": "Admin required"
+            "description": "Restricted operation"
+          },
+          "404": {
+            "description": "Not found"
           }
         }
       }
