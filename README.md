@@ -6,6 +6,14 @@ Keep household and business ledgers separate and track cash flow against budgets
 
 ![Backend](https://github.com/huda-barkhad/FinanceHub/actions/workflows/backend-ci.yml/badge.svg) ![Frontend](https://github.com/huda-barkhad/FinanceHub/actions/workflows/frontend-ci.yml/badge.svg)
 
+## Explore FinanceHub
+
+[Frontend](frontend/src/features/entries/) · [Backend](backend/app/) · [Controllers](backend/app/controllers/) · [Routes](backend/app/routes/) · [Models](backend/app/models/) · [Services](backend/app/services/) · [API reference](docs/api.md)
+
+**Follow a request**
+
+[routes/entries.mjs](backend/app/routes/entries.mjs) → [controllers/entries.mjs](backend/app/controllers/entries.mjs) → [services/entries.mjs](backend/app/services/entries.mjs) → [repositories/entries.mjs](backend/app/repositories/entries.mjs)
+
 ## What you can do
 
 - Switch between personal and business accounts.
